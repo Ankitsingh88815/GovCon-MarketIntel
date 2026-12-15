@@ -1,14 +1,13 @@
 package com.govcon.marketintel.spendinsights.solicitations.dto;
 
 import com.govcon.marketintel.spendinsights.solicitations.model.Solicitation;
-import com.govcon.marketintel.shared.response.Delimited;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 
 /** Flat DTO: related records are exposed as xxxId + xxxName pairs for frontend navigation. */
 public record SolicitationDto(
+        // Existing fields
         Long id,
         String solicitationNumber,
         String title,
@@ -20,10 +19,60 @@ public record SolicitationDto(
         LocalDateTime responseDueDate,
         String naics,
         String psc,
-        String department) {
+        String department,
+
+        // Additional API fields
+        String noticeId,
+        String subTier,
+        String fpdsCode,
+        String office,
+        String type,
+        String baseType,
+        String archiveType,
+        LocalDate archiveDate,
+        String setAsideCode,
+        LocalDate responseDeadline,
+        String naicsCode,
+        String classificationCode,
+        String popStreetAddress,
+        String popCity,
+        String popState,
+        String popZip,
+        String popCountry,
+        String active,
+        String awardNumber,
+        LocalDate awardDate,
+        BigDecimal awardAmount,
+        String awardee,
+        String primaryContactTitle,
+        String primaryContactFullName,
+        String primaryContactEmail,
+        String primaryContactPhone,
+        String primaryContactFax,
+        String secondaryContactTitle,
+        String secondaryContactFullName,
+        String secondaryContactEmail,
+        String secondaryContactPhone,
+        String secondaryContactFax,
+        String organizationType,
+        String state,
+        String city,
+        String zipCode,
+        String countryCode,
+        String additionalInfoLink,
+        String link,
+        String description,
+        Long departmentOrgKey,
+        Long subtierOrgKey,
+        Long officeOrgKey,
+        Boolean isLatest,
+        String naicsDescription,
+        String pscDescription
+) {
 
     public static SolicitationDto from(Solicitation e) {
         return new SolicitationDto(
+                // Existing fields
                 e.getId(),
                 e.getSolicitationNumber(),
                 e.getTitle(),
@@ -35,6 +84,55 @@ public record SolicitationDto(
                 e.getResponseDueDate(),
                 e.getNaics(),
                 e.getPsc(),
-                e.getDepartment());
+                e.getDepartment(),
+
+                // Additional API fields
+                e.getNoticeId(),
+                e.getSubTier(),
+                e.getFpdsCode(),
+                e.getOffice(),
+                e.getType(),
+                e.getBaseType(),
+                e.getArchiveType(),
+                e.getArchiveDate(),
+                e.getSetAsideCode(),
+                e.getResponseDeadline(),
+                e.getNaicsCode(),
+                e.getClassificationCode(),
+                e.getPopStreetAddress(),
+                e.getPopCity(),
+                e.getPopState(),
+                e.getPopZip(),
+                e.getPopCountry(),
+                e.getActive(),
+                e.getAwardNumber(),
+                e.getAwardDate(),
+                e.getAwardAmount(),
+                e.getAwardee(),
+                e.getPrimaryContactTitle(),
+                e.getPrimaryContactFullName(),
+                e.getPrimaryContactEmail(),
+                e.getPrimaryContactPhone(),
+                e.getPrimaryContactFax(),
+                e.getSecondaryContactTitle(),
+                e.getSecondaryContactFullName(),
+                e.getSecondaryContactEmail(),
+                e.getSecondaryContactPhone(),
+                e.getSecondaryContactFax(),
+                e.getOrganizationType(),
+                e.getState(),
+                e.getCity(),
+                e.getZipCode(),
+                e.getCountryCode(),
+                e.getAdditionalInfoLink(),
+                e.getLink(),
+                e.getDescription(),
+                e.getDepartmentOrgKey(),
+                e.getSubtierOrgKey(),
+                e.getOfficeOrgKey(),
+                e.getIsLatest(),
+                e.getNaicsDescription(),
+                e.getPscDescription()
+        );
     }
 }

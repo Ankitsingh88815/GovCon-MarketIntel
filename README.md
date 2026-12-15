@@ -259,3 +259,9 @@ Default sort: lastName ASC, firstName ASC. Keyword fields: `firstName`, `lastNam
 | `agencyName` | STRING | `agency_name` |
 | `city` | STRING | `city` |
 | `state` | STRING | `state` |
+
+## Security and gateway integration
+
+- `SECURITY.md`: how the backend trusts the gateway (`X-Gateway-Secret`) and issues `auth_token` / `refresh_token`.
+- `INTEGRATION.md`: guide for the React team and DevOps (endpoints, 401 handling, settings, checks).
+- Run locally without any gateway: `--spring.profiles.active=local`.

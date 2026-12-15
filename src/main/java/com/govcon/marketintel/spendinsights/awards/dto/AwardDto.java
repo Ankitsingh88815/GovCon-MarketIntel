@@ -1,13 +1,11 @@
+
 package com.govcon.marketintel.spendinsights.awards.dto;
 
 import com.govcon.marketintel.spendinsights.awards.model.Award;
-import com.govcon.marketintel.shared.response.Delimited;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
-/** Flat DTO: related records are exposed as xxxId + xxxName pairs for frontend navigation. */
 public record AwardDto(
         Long id,
         String awardId,
@@ -32,9 +30,107 @@ public record AwardDto(
         LocalDate dateSigned,
         LocalDate startDate,
         LocalDate endDate,
-        String contractTitle) {
+        String contractTitle,
+
+        // Additional API fields
+        LocalDate actionDate,
+        String awardType,
+        Long awardingOfficeAgencyOrgKey,
+        String awardingOfficeCode,
+        String awardingSubtierAgencyCode,
+        String awardingSubtierAgencyName,
+        Long awardingSubtierAgencyOrgKey,
+        String awardingToptierAgencyCode,
+        Long awardingToptierAgencyOrgKey,
+
+        BigDecimal baseAndAllOptionsValue,
+        BigDecimal baseExercisedOptionsVal,
+        String cageCode,
+        String category,
+        String commercialItemAcquiDesc,
+        String contractingOfficersDesc,
+        String costOrPricingData,
+        String costOrPricingDataDesc,
+        String description,
+
+        String dodClaimantProgCodDesc,
+        String dodClaimantProgramCode,
+        String extentCompeted,
+        String fairOpportunityLimiDesc,
+        Integer fiscalYear,
+
+        Long fundingOfficeAgencyOrgKey,
+        String fundingOfficeCode,
+        String fundingSubtierAgencyCode,
+        String fundingSubtierAgencyName,
+        Long fundingSubtierAgencyOrgKey,
+        String fundingToptierAgencyCode,
+        Long fundingToptierAgencyOrgKey,
+
+        String generatedUniqueAwardId,
+        String idvType,
+        String informationTechnologyCom,
+        String laborStandardsDescrip,
+        LocalDate lastModifiedDate,
+        String multiYearContract,
+        String multiYearContractDesc,
+        String multipleOrSingleAwDesc,
+
+        String naicsDescription,
+        String nationalInterestAction,
+        String nationalInterestDesc,
+        Integer numberOfActions,
+        Integer numberOfOffersReceived,
+        LocalDate orderingPeriodEndDate,
+        String otherThanFullAndOpenC,
+
+        String parentRecipientUniqueId,
+        String performanceBasedSeDesc,
+        String placeOfPerformanceZip4a,
+        String popCityName,
+        String popCountyName,
+        String popStateCode,
+
+        BigDecimal potentialTotalValueAwar,
+        String productOrServiceDescription,
+        String programAcronym,
+        String pulledFrom,
+        String recipientHash,
+        String recipientLocationCityName,
+        String recipientLocationCongressionalCode,
+        String recipientLocationCountyCode,
+        String recipientLocationStateCode,
+        String recipientLocationZipCode,
+        String recipientUei,
+        String recipientUniqueId,
+
+        String recoveredMaterialsSDesc,
+        String solicitationIdentifier,
+        String solicitationProcedurDesc,
+        String subcontractingPlanDesc,
+        String typeDescription,
+        String typeOfContractPricDesc,
+        String typeOfContractPricing,
+        String typeSetAside,
+        String typeSetAsideDescription,
+        String vendorDoingAsBusinessN,
+        List<SubAwardDto> subAwards
+) {
 
     public static AwardDto from(Award e) {
+        List<SubAwardDto> subAwardDtos = e.getSubAwards() == null
+                ? List.of()
+                : e.getSubAwards().stream()
+                    .map(SubAwardDto::from)
+                    .toList();
+
+        // Use the count stored in award.subaward_count. Fall back to the number
+        // of linked sub_awards rows only when the stored value is null or 0.
+        Integer storedCount = e.getSubawardCount();
+        Integer subawardCount = storedCount != null && storedCount > 0
+                ? storedCount
+                : Integer.valueOf(subAwardDtos.size());
+
         return new AwardDto(
                 e.getId(),
                 e.getAwardId(),
@@ -55,10 +151,95 @@ public record AwardDto(
                 e.getFundingOfficeName(),
                 e.getNaics(),
                 e.getPsc(),
-                e.getSubawardCount(),
+                subawardCount,
                 e.getDateSigned(),
                 e.getStartDate(),
                 e.getEndDate(),
-                e.getContractTitle());
+                e.getContractTitle(),
+
+                // Additional API fields
+                e.getActionDate(),
+                e.getAwardType(),
+                e.getAwardingOfficeAgencyOrgKey(),
+                e.getAwardingOfficeCode(),
+                e.getAwardingSubtierAgencyCode(),
+                e.getAwardingSubtierAgencyName(),
+                e.getAwardingSubtierAgencyOrgKey(),
+                e.getAwardingToptierAgencyCode(),
+                e.getAwardingToptierAgencyOrgKey(),
+
+                e.getBaseAndAllOptionsValue(),
+                e.getBaseExercisedOptionsVal(),
+                e.getCageCode(),
+                e.getCategory(),
+                e.getCommercialItemAcquiDesc(),
+                e.getContractingOfficersDesc(),
+                e.getCostOrPricingData(),
+                e.getCostOrPricingDataDesc(),
+                e.getDescription(),
+
+                e.getDodClaimantProgCodDesc(),
+                e.getDodClaimantProgramCode(),
+                e.getExtentCompeted(),
+                e.getFairOpportunityLimiDesc(),
+                e.getFiscalYear(),
+
+                e.getFundingOfficeAgencyOrgKey(),
+                e.getFundingOfficeCode(),
+                e.getFundingSubtierAgencyCode(),
+                e.getFundingSubtierAgencyName(),
+                e.getFundingSubtierAgencyOrgKey(),
+                e.getFundingToptierAgencyCode(),
+                e.getFundingToptierAgencyOrgKey(),
+
+                e.getGeneratedUniqueAwardId(),
+                e.getIdvType(),
+                e.getInformationTechnologyCom(),
+                e.getLaborStandardsDescrip(),
+                e.getLastModifiedDate(),
+                e.getMultiYearContract(),
+                e.getMultiYearContractDesc(),
+                e.getMultipleOrSingleAwDesc(),
+
+                e.getNaicsDescription(),
+                e.getNationalInterestAction(),
+                e.getNationalInterestDesc(),
+                e.getNumberOfActions(),
+                e.getNumberOfOffersReceived(),
+                e.getOrderingPeriodEndDate(),
+                e.getOtherThanFullAndOpenC(),
+
+                e.getParentRecipientUniqueId(),
+                e.getPerformanceBasedSeDesc(),
+                e.getPlaceOfPerformanceZip4a(),
+                e.getPopCityName(),
+                e.getPopCountyName(),
+                e.getPopStateCode(),
+
+                e.getPotentialTotalValueAwar(),
+                e.getProductOrServiceDescription(),
+                e.getProgramAcronym(),
+                e.getPulledFrom(),
+                e.getRecipientHash(),
+                e.getRecipientLocationCityName(),
+                e.getRecipientLocationCongressionalCode(),
+                e.getRecipientLocationCountyCode(),
+                e.getRecipientLocationStateCode(),
+                e.getRecipientLocationZipCode(),
+                e.getRecipientUei(),
+                e.getRecipientUniqueId(),
+
+                e.getRecoveredMaterialsSDesc(),
+                e.getSolicitationIdentifier(),
+                e.getSolicitationProcedurDesc(),
+                e.getSubcontractingPlanDesc(),
+                e.getTypeDescription(),
+                e.getTypeOfContractPricDesc(),
+                e.getTypeOfContractPricing(),
+                e.getTypeSetAside(),
+                e.getTypeSetAsideDescription(),
+                e.getVendorDoingAsBusinessN(),
+                subAwardDtos
+        );
     }
 }

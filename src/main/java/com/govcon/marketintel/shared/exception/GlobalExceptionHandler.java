@@ -78,6 +78,16 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.NOT_FOUND, "NOT_FOUND", "Resource not found", req);
     }
 
+    @ExceptionHandler(AccountMissingException.class)
+    ResponseEntity<ErrorResponse> noAccount(AccountMissingException ex, HttpServletRequest req) {
+        return build(HttpStatus.FORBIDDEN, "FORBIDDEN", ex.getMessage(), req);
+    }
+
+    @ExceptionHandler(InvalidTokenException.class)
+    ResponseEntity<ErrorResponse> invalidToken(InvalidTokenException ex, HttpServletRequest req) {
+        return build(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", ex.getMessage(), req);
+    }
+
     @ExceptionHandler(DataAccessException.class)
     ResponseEntity<ErrorResponse> database(DataAccessException ex, HttpServletRequest req) {
         log.error("Database error on {}", req.getRequestURI(), ex);
