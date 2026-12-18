@@ -9,11 +9,11 @@ import com.govcon.marketintel.shared.account.CurrentAccount;
 import java.util.List;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class VehicleService extends AccountScopedSearchService<Vehicle, VehicleDto> {
 
-    /** Allow-list for filtering AND sorting. Nothing outside this list can reach a query. */
     private static final FieldRegistry FIELDS = FieldRegistry.builder()
             .string("contractKey")
             .string("contractTitle")
@@ -27,15 +27,36 @@ public class VehicleService extends AccountScopedSearchService<Vehicle, VehicleD
             .integer("totalAwards")
             .date("startDate")
             .date("endDate")
+            .string("naics")
+            .string("psc")
+            .string("setAside")
             .build();
 
-    private static final List<String> KEYWORD_FIELDS = List.of("contractTitle", "fundingAgencyName", "awardingAgencyName");
+    private static final List<String> KEYWORD_FIELDS = List.of(
+            "contractTitle",
+            "fundingAgencyName",
+            "awardingAgencyName",
+            "naics",
+            "psc",
+            "setAside"
+    );
 
-    public VehicleService(VehicleRepository repository, CurrentAccount currentAccount) {
-        super(repository, currentAccount, FIELDS, KEYWORD_FIELDS, Sort.by(Sort.Order.asc("contractKey")), "Vehicle", VehicleDto::from);
+    public VehicleService(
+            VehicleRepository repository,
+            CurrentAccount currentAccount) {
+
+        super(
+                repository,
+                currentAccount,
+                FIELDS,
+                KEYWORD_FIELDS,
+                Sort.by(Sort.Order.asc("contractKey")),
+                "Vehicle",
+                VehicleDto::from
+        );
     }
 
-    /** Detail lookup by the record's own unique key (contractKey) rather than the database id. */
+    @Transactional(readOnly = true)
     public VehicleDto getByContractKey(String contractKey) {
         return getByKey("contractKey", contractKey);
     }

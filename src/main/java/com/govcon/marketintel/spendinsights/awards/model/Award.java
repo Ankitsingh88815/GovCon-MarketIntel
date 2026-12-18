@@ -342,4 +342,30 @@ public class Award extends AccountScopedEntity {
         subAwards.remove(subAward);
         subAward.setAward(null);
     }
+
+    @Column(name = "outlayed_amount")
+    private Double  outlayedAmount;
+
+    @Column(name = "current_award_value")
+    private Double  currentAwardValue;
+
+    @Column(name = "potential_award")
+    private Double  potentialAward;
+
+    @OneToMany(
+    mappedBy = "award",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true
+)
+private List<FederalAccount> federalAccounts = new ArrayList<>();
+
+public void addFederalAccount(FederalAccount federalAccount) {
+    federalAccounts.add(federalAccount);
+    federalAccount.setAward(this);
+}
+
+public void removeFederalAccount(FederalAccount federalAccount) {
+    federalAccounts.remove(federalAccount);
+    federalAccount.setAward(null);
+}
 }

@@ -2,13 +2,19 @@
 package com.govcon.marketintel.spendinsights.contracts.model;
 
 import com.govcon.marketintel.shared.persistence.AccountScopedEntity;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Index;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
 import lombok.Getter;
 
 @Entity
@@ -313,4 +319,29 @@ public class Contract extends AccountScopedEntity {
 
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
+
+        /**
+     * One Contract can contain multiple Task Orders.
+     * The relationship is owned by TaskOrder.contract
+     * through task_order.contract_id.
+     */
+    @OneToMany(
+        mappedBy = "contract",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private List<TaskOrder> taskOrders = new ArrayList<>();
+
+    public void addTaskOrder(TaskOrder taskOrder) {
+        taskOrders.add(taskOrder);
+        taskOrder.setContract(this);
+    }
+
+    public void removeTaskOrder(TaskOrder taskOrder) {
+        taskOrders.remove(taskOrder);
+        taskOrder.setContract(null);
+    }
+
+    @Column(name = "competitor", length = 500)
+    private String competitor;
 }

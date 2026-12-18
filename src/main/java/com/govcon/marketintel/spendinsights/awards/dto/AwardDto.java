@@ -114,22 +114,51 @@ public record AwardDto(
         String typeSetAside,
         String typeSetAsideDescription,
         String vendorDoingAsBusinessN,
-        List<SubAwardDto> subAwards
+
+        Double outlayedAmount,
+        Double currentAwardValue,
+        Double potentialAward,
+
+        // Calculated remaining amount
+        BigDecimal remainingAmount,
+
+        List<SubAwardDto> subAwards,
+List<FederalAccountDto> federalAccounts
 ) {
 
     public static AwardDto from(Award e) {
+
         List<SubAwardDto> subAwardDtos = e.getSubAwards() == null
                 ? List.of()
                 : e.getSubAwards().stream()
                     .map(SubAwardDto::from)
                     .toList();
 
-        // Use the count stored in award.subaward_count. Fall back to the number
-        // of linked sub_awards rows only when the stored value is null or 0.
+        List<FederalAccountDto> federalAccountDtos =
+        e.getFederalAccounts() == null
+                ? List.of()
+                : e.getFederalAccounts().stream()
+                    .map(FederalAccountDto::from)
+                    .toList();
+        // Use stored subaward count.
+        // Fall back to linked subaward records when null or 0.
         Integer storedCount = e.getSubawardCount();
+
         Integer subawardCount = storedCount != null && storedCount > 0
                 ? storedCount
                 : Integer.valueOf(subAwardDtos.size());
+
+        // Calculate remaining amount
+        BigDecimal remainingAmount = null;
+
+        if (e.getTotalObligation() != null) {
+
+            BigDecimal outlayed = e.getOutlayedAmount() != null
+                    ? BigDecimal.valueOf(e.getOutlayedAmount())
+                    : BigDecimal.ZERO;
+
+            remainingAmount = e.getTotalObligation().subtract(outlayed);
+        }
 
         return new AwardDto(
                 e.getId(),
@@ -239,7 +268,15 @@ public record AwardDto(
                 e.getTypeSetAside(),
                 e.getTypeSetAsideDescription(),
                 e.getVendorDoingAsBusinessN(),
-                subAwardDtos
+
+                e.getOutlayedAmount(),
+                e.getCurrentAwardValue(),
+                e.getPotentialAward(),
+
+                remainingAmount,
+
+                subAwardDtos,
+                federalAccountDtos
         );
     }
 }

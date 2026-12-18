@@ -26,7 +26,7 @@ public class VehicleController {
     }
 
     @Operation(summary = "List Vehicles",
-            description = "Keyword search, advanced filters (AND/OR, enable/disable), pagination and sorting. Keyword fields: contractTitle, fundingAgencyName, awardingAgencyName. Filter and sort fields: contractKey, contractTitle, totalObligation, awardingAgencyId, awardingAgencyName, fundingAgencyId, fundingAgencyName, ceilingAmount, totalContracts, totalAwards, startDate, endDate.")
+            description = "Keyword search, advanced filters (AND/OR, enable/disable), pagination and sorting. Keyword fields: contractTitle, fundingAgencyName, awardingAgencyName, naics, psc, setAside. Filter and sort fields: contractKey, contractTitle, totalObligation, awardingAgencyId, awardingAgencyName, fundingAgencyId, fundingAgencyName, ceilingAmount, totalContracts, totalAwards, startDate, endDate, naics, psc, setAside.")
     @GetMapping
     public PagedResponse<VehicleDto> list(@ParameterObject @Valid SearchRequest request) {
         return PagedResponse.of(service.search(request), "Records fetched successfully");

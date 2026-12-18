@@ -4,6 +4,9 @@ package com.govcon.marketintel.spendinsights.contracts.service;
 import com.govcon.marketintel.spendinsights.contracts.dto.ContractDto;
 import com.govcon.marketintel.spendinsights.contracts.model.Contract;
 import com.govcon.marketintel.spendinsights.contracts.repository.ContractRepository;
+
+import org.springframework.transaction.annotation.Transactional;
+
 import com.govcon.marketintel.shared.filtering.AccountScopedSearchService;
 import com.govcon.marketintel.shared.filtering.FieldRegistry;
 import com.govcon.marketintel.shared.account.CurrentAccount;
@@ -186,8 +189,9 @@ public class ContractService extends AccountScopedSearchService<Contract, Contra
         );
     }
 
-    /** Detail lookup by the record's own unique key (contractNumber) rather than the database id. */
-    public ContractDto getByContractNumber(String contractNumber) {
+      /** Detail lookup by the record's own unique key (contractNumber) rather than the database id. */
+        @Transactional(readOnly = true)
+        public ContractDto getByContractNumber(String contractNumber) {
         return getByKey("contractNumber", contractNumber);
-    }
+        }
 }

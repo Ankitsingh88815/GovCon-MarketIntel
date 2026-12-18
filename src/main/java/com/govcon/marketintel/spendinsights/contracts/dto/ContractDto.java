@@ -1,12 +1,11 @@
-
 package com.govcon.marketintel.spendinsights.contracts.dto;
 
 import com.govcon.marketintel.spendinsights.contracts.model.Contract;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
-/** Flat DTO: related records are exposed as xxxId + xxxName pairs for frontend navigation. */
 public record ContractDto(
 
         // Existing fields
@@ -118,11 +117,23 @@ public record ContractDto(
         String solicitationIdentifier,
 
         // Description
-        String description
+        String description,
+        String competitor,
+
+        // Task Orders
+        List<TaskOrderDto> taskOrders
 
 ) {
 
     public static ContractDto from(Contract e) {
+
+        List<TaskOrderDto> taskOrderDtos =
+                e.getTaskOrders() == null
+                        ? List.of()
+                        : e.getTaskOrders().stream()
+                            .map(TaskOrderDto::from)
+                            .toList();
+
         return new ContractDto(
 
                 // Existing fields
@@ -234,7 +245,11 @@ public record ContractDto(
                 e.getSolicitationIdentifier(),
 
                 // Description
-                e.getDescription()
+                e.getDescription(),
+                e.getCompetitor(),
+
+                // Task Orders
+                taskOrderDtos
         );
     }
 }
